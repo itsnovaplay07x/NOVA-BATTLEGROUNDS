@@ -1,0 +1,18 @@
+name: Attach existing signed APK
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-existing.yml']
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish existing APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo '6d843569ceb35d672f075b015dc47c64ec7c95cc2d73b9d7ba357c3c0bda77eb  NOVA.apk' | sha256sum -c -
+          gh release create v1.3.0 NOVA.apk --target "$GITHUB_SHA" --latest --title "NOVA Battlegrounds v1.3.0" --notes "Android ARM64 • Phase 4 cinematic startup and persistent offline guest play • Cloud sign-in unavailable pending Firebase setup • Signed debug APK • Physical device performance unverified • SHA-256 6d843569ceb35d672f075b015dc47c64ec7c95cc2d73b9d7ba357c3c0bda77eb"
